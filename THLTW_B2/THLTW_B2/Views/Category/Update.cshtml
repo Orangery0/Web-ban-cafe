@@ -1,0 +1,43 @@
+@model THLTW_B2.Models.Category
+@{
+    ViewData["Title"] = "Cập nhật Danh mục - Phê La Coffee & Tea";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 rounded-lg bg-light-phela">
+                <div class="card-header bg-dark-phela text-white py-4 text-center rounded-top">
+                    <h3 class="card-title mb-0 font-weight-bold">Chỉnh Sửa Danh Mục</h3>
+                    <p class="mb-0 text-light opacity-75">Thay đổi thông tin danh mục thực đơn</p>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Update" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Name" class="font-weight-bold text-dark mb-2">Tên danh mục</label>
+                            <input asp-for="Name" class="form-control border-phela py-4" placeholder="Nhập tên danh mục mới" required />
+                            <span asp-validation-for="Name" class="text-danger small mt-1 d-block"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-5">
+                            <a asp-action="Index" class="btn btn-phela-outline px-4 py-2 font-weight-bold">
+                                &larr; Quay lại danh sách
+                            </a>
+                            <button type="submit" class="btn btn-phela px-4 py-2 font-weight-bold shadow-sm">
+                                Lưu thay đổi
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

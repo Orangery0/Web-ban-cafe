@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+    --phela-dark-green: #1E352F;
+    --phela-forest-green: #3A5F43;
+    --phela-clay: #B05C36;
+    --phela-brown: #8E6E53;
+    --phela-sand: #FAF7F2;
+    --phela-gold: #D4AF37;
+    --phela-white: #FFFFFF;
+    --phela-dark: #2B2A29;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--phela-sand);
+    color: var(--phela-dark);
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Navbar overrides */
+.header_section {
+    background-color: var(--phela-dark-green) !important;
+    padding: 10px 0;
+}
+
+.custom_nav-container .navbar-nav .nav-item .nav-link {
+    color: var(--phela-white) !important;
+    font-weight: 500;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+}
+
+.custom_nav-container .navbar-nav .nav-item .nav-link:hover,
+.custom_nav-container .navbar-nav .nav-item.active .nav-link {
+    color: var(--phela-gold) !important;
+}
+
+.navbar-brand img {
+    max-height: 50px;
+    filter: brightness(0) invert(1); /* makes the logo white if it's black */
+}
+
+/* Hero & Banners */
+.hero_area {
+    background-color: var(--phela-dark-green) !important;
+}
+
+.slider_section .detail-box h1 {
+    color: var(--phela-gold) !important;
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.slider_section .detail-box p {
+    color: var(--phela-white);
+    opacity: 0.9;
+}
+
+.slider_section .detail-box a {
+    background-color: var(--phela-clay);
+    color: var(--phela-white);
+    border-radius: 30px;
+    padding: 12px 35px;
+    font-weight: bold;
+    border: none;
+    transition: all 0.3s;
+}
+
+.slider_section .detail-box a:hover {
+    background-color: var(--phela-gold);
+    color: var(--phela-dark-green);
+    transform: translateY(-2px);
+}
+
+/* Buttons */
+.btn-phela {
+    background-color: var(--phela-clay);
+    color: var(--phela-white);
+    border: 1px solid var(--phela-clay);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-phela:hover {
+    background-color: #984e2c;
+    color: var(--phela-white);
+    border-color: #984e2c;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.btn-phela-outline {
+    background-color: transparent;
+    color: var(--phela-clay);
+    border: 2px solid var(--phela-clay);
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-phela-outline:hover {
+    background-color: var(--phela-clay);
+    color: var(--phela-white);
+}
+
+.btn-phela-secondary {
+    background-color: var(--phela-dark-green);
+    color: var(--phela-white);
+    border: 1px solid var(--phela-dark-green);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+}
+
+.btn-phela-secondary:hover {
+    background-color: var(--phela-forest-green);
+    color: var(--phela-white);
+}
+
+/* Cards & Layout */
+.bg-light-phela {
+    background-color: #FAF7F2 !important;
+    border: 1px solid #E8DCC4 !important;
+}
+
+.bg-dark-phela {
+    background-color: var(--phela-dark-green) !important;
+}
+
+.text-phela {
+    color: var(--phela-clay) !important;
+}
+
+.border-phela {
+    border-color: #E8DCC4 !important;
+}
+
+.border-phela:focus {
+    border-color: var(--phela-forest-green) !important;
+    box-shadow: 0 0 0 0.2rem rgba(58, 95, 67, 0.25) !important;
+}
+
+.card-product {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #E8DCC4;
+    background-color: #FFF;
+    transition: all 0.3s ease;
+}
+
+.card-product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(43,42,41,0.08);
+}
+
+.card-product img {
+    height: 250px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.card-product-body {
+    padding: 20px;
+}
+
+.card-product-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--phela-dark-green);
+}
+
+.card-product-price {
+    font-size: 1.15rem;
+    color: var(--phela-clay);
+    font-weight: 700;
+}
+
+/* Service & Slogan section */
+.agency_section {
+    background-color: var(--phela-dark-green);
+    color: var(--phela-white);
+}
+
+.agency_section h2 {
+    color: var(--phela-gold);
+}
+
+.footer_section {
+    background-color: var(--phela-dark-green) !important;
+    color: var(--phela-white) !important;
+}
+
+.footer_section a {
+    color: var(--phela-gold) !important;
+}
+
+/* Shopping Cart UI */
+.cart-table th {
+    background-color: var(--phela-dark-green);
+    color: var(--phela-white);
+    border: none;
+}
+
+.cart-table td {
+    vertical-align: middle;
+    border-color: #E8DCC4;
+}
+
+.badge-phela-admin {
+    background-color: var(--phela-clay);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.badge-phela-member {
+    background-color: var(--phela-forest-green);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+}

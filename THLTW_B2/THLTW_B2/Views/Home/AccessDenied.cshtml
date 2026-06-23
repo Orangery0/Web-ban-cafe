@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Không Có Quyền Truy Cập - Phê La";
+    int currentPort = Context.Request.Host.Port ?? 5152;
+}
+
+<div class="container my-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-7 py-5 px-4 bg-light-phela rounded-lg shadow-sm" style="border: 1px solid #E8DCC4; border-radius: 16px;">
+            <div class="mb-4">
+                <span style="font-size: 5rem; color: var(--phela-clay);">⚠️</span>
+            </div>
+            
+            <h2 class="brand-font font-weight-bold mb-3" style="color: var(--phela-dark-green); font-size: 2.2rem;">
+                Không Thể Truy Cập Cổng Này
+            </h2>
+            
+            <p class="lead mb-4 text-muted px-lg-4">
+                Tài khoản của bạn không được phân quyền hoặc bạn đang truy cập sai Cổng (Port) dành cho vai trò của mình.
+            </p>
+
+            <div class="alert bg-white text-left border-phela p-4 mb-4" style="border-radius: 10px;">
+                <h5 class="font-weight-bold mb-3 text-phela"><i class="fa fa-info-circle mr-2"></i> Hướng dẫn phân bổ các Cổng:</h5>
+                <ul class="list-unstyled mb-0" style="line-height: 1.8;">
+                    <li><strong style="color: var(--phela-dark-green);">Cổng 5152</strong>: Website Khách hàng / Thành viên</li>
+                    <li><strong style="color: var(--phela-dark-green);">Cổng 5153</strong>: Website Quản trị viên (Admin)</li>
+                    <li><strong style="color: var(--phela-dark-green);">Cổng 5154</strong>: Website Nhân viên (Bán hàng & Doanh thu)</li>
+                </ul>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center">
+                @if (currentPort == 5152)
+                {
+                    <a href="/" class="btn btn-phela font-weight-bold px-4 py-2 m-2" style="border-radius: 8px;">
+                        Quay lại Trang chủ
+                    </a>
+                }
+                else if (currentPort == 5153)
+                {
+                    <a href="http://localhost:5152" class="btn btn-phela-outline font-weight-bold px-4 py-2 m-2" style="border-radius: 8px;">
+                        Đến Cổng Khách Hàng (5152)
+                    </a>
+                    <form id="logoutForm" class="form-inline m-0" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="http://localhost:5153">
+                        <button type="submit" class="btn btn-phela font-weight-bold px-4 py-2 m-2" style="border-radius: 8px;">
+                            Đăng xuất & Đăng nhập Admin
+                        </button>
+                    </form>
+                }
+                else if (currentPort == 5154)
+                {
+                    <a href="http://localhost:5152" class="btn btn-phela-outline font-weight-bold px-4 py-2 m-2" style="border-radius: 8px;">
+                        Đến Cổng Khách Hàng (5152)
+                    </a>
+                    <form id="logoutForm2" class="form-inline m-0" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="http://localhost:5154">
+                        <button type="submit" class="btn btn-phela font-weight-bold px-4 py-2 m-2" style="border-radius: 8px;">
+                            Đăng xuất & Đăng nhập Nhân Viên
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

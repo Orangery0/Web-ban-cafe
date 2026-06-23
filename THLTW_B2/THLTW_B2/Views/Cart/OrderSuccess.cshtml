@@ -1,0 +1,137 @@
+@model THLTW_B2.Models.Order
+@{
+    ViewData["Title"] = "Đặt Hàng Thành Công - Phê La Coffee & Tea";
+    
+    // Generate a unique transaction code based on the Order Id and a seeded random suffix
+    var rand = new Random(Model.Id);
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    var randomCode = "" + chars[rand.Next(chars.Length)] + chars[rand.Next(chars.Length)] + chars[rand.Next(chars.Length)] + chars[rand.Next(chars.Length)];
+    var transferContent = $"PHELA{Model.Id}{randomCode}";
+}
+
+<div class="container my-5 text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <!-- Success Checkmark Banner -->
+            <div class="py-5 bg-light-phela rounded-lg shadow-sm border-phela px-4">
+                <div class="display-1 text-phela mb-4">✔️</div>
+                <h2 class="font-weight-bold mb-3" style="color: var(--phela-dark-green);">Đặt Hàng Thành Công!</h2>
+                <p class="text-muted mb-4" style="font-size: 1.1rem;">
+                    Cảm ơn bạn đã lựa chọn Phê La. Đơn hàng của bạn đã được tiếp nhận và đang được xử lý.
+                </p>
+
+                <div class="card bg-white text-left p-4 mb-4 border-phela">
+                    <h5 class="font-weight-bold mb-3" style="color: var(--phela-dark-green); border-bottom: 2px solid var(--phela-sand); padding-bottom: 8px;">Thông tin đơn hàng</h5>
+                    <div class="row small mb-2">
+                        <div class="col-sm-4 font-weight-bold text-muted">Mã đơn hàng:</div>
+                        <div class="col-sm-8 font-weight-bold">#@Model.Id</div>
+                    </div>
+                    <div class="row small mb-2">
+                        <div class="col-sm-4 font-weight-bold text-muted">Thời gian đặt:</div>
+                        <div class="col-sm-8">@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</div>
+                    </div>
+                    <div class="row small mb-2">
+                        <div class="col-sm-4 font-weight-bold text-muted">Địa chỉ nhận hàng:</div>
+                        <div class="col-sm-8">@Model.ShippingAddress</div>
+                    </div>
+                    <div class="row small mb-2">
+                        <div class="col-sm-4 font-weight-bold text-muted">Phương thức:</div>
+                        <div class="col-sm-8">@Model.PaymentMethod</div>
+                    </div>
+                    <div class="row small mb-3">
+                        <div class="col-sm-4 font-weight-bold text-muted">Trạng thái:</div>
+                        <div class="col-sm-8"><span class="badge badge-secondary py-1 px-2">@Model.Status</span></div>
+                    </div>
+
+                    <h6 class="font-weight-bold mb-2 text-muted" style="border-top: 1px solid var(--phela-sand); padding-top: 12px;">Sản phẩm đã chọn</h6>
+                    @if (Model.OrderDetails != null)
+                    {
+                        @foreach (var detail in Model.OrderDetails)
+                        {
+                            <div class="d-flex justify-content-between mb-2 small">
+                                <span>@detail.Product?.Name <span class="text-muted">x @detail.Quantity</span></span>
+                                <span class="font-weight-bold text-phela">@((detail.Price * detail.Quantity).ToString("N0")) đ</span>
+                            </div>
+                        }
+                    }
+
+                    <div class="d-flex justify-content-between font-weight-bold mt-3 border-top pt-2" style="font-size: 1.1rem;">
+                        <span style="color: var(--phela-dark-green);">Tổng giá trị</span>
+                        <span class="text-phela">@Model.TotalAmount.ToString("N0") đ</span>
+                    </div>
+                </div>
+
+                <!-- Bank Transfer QR Section -->
+                @if (Model.PaymentMethod == "Thanh toán trực tuyến")
+                {
+                    @if (Model.Status == "Paid")
+                    {
+                        <div class="alert alert-success py-4 px-4 my-4 shadow-sm text-center" style="border-radius: 12px; border: 1px solid #c3e6cb; background-color: #d4edda; color: #155724;">
+                            <div class="display-4 mb-2">🎉</div>
+                            <h4 class="font-weight-bold mb-2 text-success" style="font-family: 'Playfair Display', serif;">Thanh toán thành công!</h4>
+                            <p class="mb-0 text-muted" style="font-size: 1.05rem; color: #155724 !important;">
+                                Cảm ơn bạn đã hoàn tất thanh toán chuyển khoản. Đơn hàng của bạn đã được ghi nhận thanh toán thành công và đang được chúng tôi chuẩn bị!
+                            </p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="card border-phela shadow-sm rounded-lg bg-light-phela mb-4 text-center p-4" style="border-radius: 12px !important;">
+                            <h5 class="font-weight-bold mb-2 text-phela" style="font-family: 'Playfair Display', serif;">
+                                Thanh Toán Chuyển Khoản Qua QR
+                            </h5>
+                            <p class="small text-muted mb-4">Vui lòng quét mã QR dưới đây để hoàn tất thanh toán cho đơn hàng.</p>
+                            
+                            <div class="d-inline-block bg-white p-3 rounded shadow-sm mb-4 border border-phela" style="border-radius: 12px !important; max-width: 280px; margin: 0 auto;">
+                                <img src="https://img.vietqr.io/image/vietcombank-9779712863-compact.png?amount=@Model.TotalAmount&addInfo=@(Uri.EscapeDataString(transferContent))&accountName=HO%20THANH%20SANG" 
+                                     class="img-fluid" 
+                                     style="max-width: 250px; height: auto;" 
+                                     alt="Mã QR Thanh Toán" />
+                            </div>
+                            
+                            <div class="bg-white p-3 rounded-lg border border-phela text-left mx-auto" style="max-width: 450px; border-radius: 10px !important;">
+                                <div class="d-flex justify-content-between mb-2 small border-bottom pb-1">
+                                    <span class="text-muted font-weight-bold">Ngân hàng:</span>
+                                    <span class="font-weight-bold text-dark-phela">VietComBank</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 small border-bottom pb-1">
+                                    <span class="text-muted font-weight-bold">Số tài khoản:</span>
+                                    <span class="font-weight-bold text-dark-phela">9779712863</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 small border-bottom pb-1">
+                                    <span class="text-muted font-weight-bold">Chủ tài khoản:</span>
+                                    <span class="font-weight-bold text-dark-phela">HO THANH SANG</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2 small border-bottom pb-1">
+                                    <span class="text-muted font-weight-bold">Số tiền:</span>
+                                    <span class="font-weight-bold text-phela">@Model.TotalAmount.ToString("N0") đ</span>
+                                </div>
+                                <div class="d-flex justify-content-between small">
+                                    <span class="text-muted font-weight-bold">Nội dung chuyển khoản:</span>
+                                    <span class="font-weight-bold text-phela">@transferContent</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Demo action to trigger payment confirmation -->
+                            <form asp-controller="Cart" asp-action="ConfirmPayment" method="post" class="mt-4">
+                                <input type="hidden" name="orderId" value="@Model.Id" />
+                                <button type="submit" class="btn btn-phela font-weight-bold px-4 py-2.5 shadow-sm">
+                                    Tôi đã chuyển khoản xong
+                                </button>
+                            </form>
+                            
+                            <div class="mt-3 text-muted small">
+                                💡 Hệ thống sẽ tự động xác nhận đơn hàng sau khi giao dịch thành công.
+                            </div>
+                        </div>
+                    }
+                }
+
+                <div class="d-flex justify-content-center gap-3">
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-phela font-weight-bold px-4 py-2 mr-2">Tiếp tục mua sắm</a>
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-phela-outline font-weight-bold px-4 py-2">Quay lại trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

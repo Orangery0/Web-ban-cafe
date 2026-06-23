@@ -1,0 +1,127 @@
+@model THLTW_B2.Controllers.UserProfilePageViewModel
+@{
+    ViewData["Title"] = "Quản lý tài khoản - Phê La";
+}
+
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col text-center">
+            <h2 class="brand-font font-weight-bold" style="color: var(--phela-dark-green); font-size: 2.5rem;">Tài Khoản Của Bạn</h2>
+            <p class="text-muted">Cập nhật thông tin cá nhân và thay đổi mật khẩu của bạn để bảo mật tài khoản.</p>
+        </div>
+    </div>
+
+    <!-- Thông báo thành công / thất bại -->
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert" style="border-radius: 8px; border-left: 5px solid #28a745;">
+                    <i class="fas fa-check-circle mr-2"></i> @TempData["SuccessMessage"]
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert" style="border-radius: 8px; border-left: 5px solid #dc3545;">
+                    <i class="fas fa-exclamation-circle mr-2"></i> @TempData["ErrorMessage"]
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            }
+            <div asp-validation-summary="ModelOnly" class="text-danger font-weight-bold mb-3 small"></div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <!-- Form cập nhật thông tin cá nhân -->
+        <div class="col-md-5 mb-4">
+            <div class="card bg-light-phela shadow-sm" style="border-radius: 12px; border: 1px solid #E8DCC4;">
+                <div class="card-header bg-dark-phela text-white text-center py-3" style="border-top-left-radius: 11px; border-top-right-radius: 11px;">
+                    <h4 class="mb-0 brand-font font-weight-bold" style="letter-spacing: 1px; color: var(--phela-gold);">Thông Tin Cá Nhân</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="UpdateInfo" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group mb-3">
+                            <label class="font-weight-bold text-muted small text-uppercase">Email đăng nhập</label>
+                            <input asp-for="Profile.Email" class="form-control border-phela bg-white" disabled style="border-radius: 8px; opacity: 0.8;" />
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Profile.FullName" class="font-weight-bold text-muted small text-uppercase">Họ và tên</label>
+                            <input asp-for="Profile.FullName" class="form-control border-phela" placeholder="Nhập họ và tên..." style="border-radius: 8px;" />
+                            <span asp-validation-for="Profile.FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Profile.PhoneNumber" class="font-weight-bold text-muted small text-uppercase">Số điện thoại</label>
+                            <input asp-for="Profile.PhoneNumber" class="form-control border-phela" placeholder="Nhập số điện thoại..." style="border-radius: 8px;" />
+                            <span asp-validation-for="Profile.PhoneNumber" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Profile.Address" class="font-weight-bold text-muted small text-uppercase">Địa chỉ nhận hàng</label>
+                            <input asp-for="Profile.Address" class="form-control border-phela" placeholder="Nhập địa chỉ của bạn..." style="border-radius: 8px;" />
+                            <span asp-validation-for="Profile.Address" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Profile.Age" class="font-weight-bold text-muted small text-uppercase">Tuổi</label>
+                            <input asp-for="Profile.Age" class="form-control border-phela" placeholder="Nhập tuổi..." style="border-radius: 8px;" />
+                            <span asp-validation-for="Profile.Age" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-phela btn-block text-white font-weight-bold py-2 shadow-sm" style="border-radius: 8px;">
+                            <i class="fas fa-save mr-2"></i> Lưu thay đổi
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form đổi mật khẩu -->
+        <div class="col-md-5 mb-4">
+            <div class="card bg-light-phela shadow-sm" style="border-radius: 12px; border: 1px solid #E8DCC4;">
+                <div class="card-header bg-dark-phela text-white text-center py-3" style="border-top-left-radius: 11px; border-top-right-radius: 11px;">
+                    <h4 class="mb-0 brand-font font-weight-bold" style="letter-spacing: 1px; color: var(--phela-gold);">Đổi Mật Khẩu</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="ChangePassword" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ChangePassword.OldPassword" class="font-weight-bold text-muted small text-uppercase">Mật khẩu hiện tại</label>
+                            <input asp-for="ChangePassword.OldPassword" class="form-control border-phela" placeholder="Nhập mật khẩu hiện tại..." style="border-radius: 8px;" />
+                            <span asp-validation-for="ChangePassword.OldPassword" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ChangePassword.NewPassword" class="font-weight-bold text-muted small text-uppercase">Mật khẩu mới</label>
+                            <input asp-for="ChangePassword.NewPassword" class="form-control border-phela" placeholder="Nhập mật khẩu mới (tối thiểu 6 ký tự)..." style="border-radius: 8px;" />
+                            <span asp-validation-for="ChangePassword.NewPassword" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="ChangePassword.ConfirmPassword" class="font-weight-bold text-muted small text-uppercase">Xác nhận mật khẩu mới</label>
+                            <input asp-for="ChangePassword.ConfirmPassword" class="form-control border-phela" placeholder="Nhập lại mật khẩu mới..." style="border-radius: 8px;" />
+                            <span asp-validation-for="ChangePassword.ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-phela-secondary btn-block text-white font-weight-bold py-2 shadow-sm" style="border-radius: 8px;">
+                            <i class="fas fa-key mr-2"></i> Cập nhật mật khẩu
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

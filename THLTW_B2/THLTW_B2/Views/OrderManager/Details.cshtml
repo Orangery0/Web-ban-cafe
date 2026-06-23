@@ -1,0 +1,144 @@
+@model THLTW_B2.Models.Order
+@{
+    ViewData["Title"] = "Chi tiết Đơn hàng #" + Model.Id + " - Phê La Coffee & Tea";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <!-- Navigation Back -->
+    <a asp-action="Index" class="btn btn-phela-outline btn-sm font-weight-bold mb-4">
+        &larr; Quay lại danh sách đơn hàng
+    </a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="row">
+        <!-- Order Info Card -->
+        <div class="col-lg-8 mb-4">
+            <div class="card border-0 shadow-sm rounded-lg overflow-hidden bg-white mb-4">
+                <div class="card-header bg-dark-phela text-white py-3">
+                    <h5 class="font-weight-bold mb-0">Đơn hàng #@Model.Id</h5>
+                </div>
+                <div class="card-body p-4">
+                    <h6 class="font-weight-bold text-muted small mb-3 text-uppercase">Danh sách sản phẩm đã mua</h6>
+                    <div class="table-responsive mb-4">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="border-0">Sản phẩm</th>
+                                    <th scope="col" class="border-0">Đơn giá</th>
+                                    <th scope="col" class="border-0">Số lượng</th>
+                                    <th scope="col" class="border-0 text-right">Tổng cộng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.OrderDetails != null)
+                                {
+                                    @foreach (var detail in Model.OrderDetails)
+                                    {
+                                        <tr>
+                                            <td class="align-middle">
+                                                <div class="d-flex align-items-center">
+                                                    @if (!string.IsNullOrEmpty(detail.Product?.ImageUrl))
+                                                    {
+                                                        <img src="@detail.Product.ImageUrl" class="rounded mr-2" style="width: 45px; height: 45px; object-fit: cover;" alt="" />
+                                                    }
+                                                    <span class="font-weight-bold text-dark-phela">@detail.Product?.Name</span>
+                                                </div>
+                                            </td>
+                                            <td class="align-middle">@detail.Price.ToString("N0") đ</td>
+                                            <td class="align-middle text-center font-weight-bold">@detail.Quantity</td>
+                                            <td class="align-middle text-right font-weight-bold text-phela">@((detail.Price * detail.Quantity).ToString("N0")) đ</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-between font-weight-bold pt-3 border-top" style="font-size: 1.25rem;">
+                        <span style="color: var(--phela-dark-green);">Tổng giá trị đơn hàng</span>
+                        <span class="text-phela">@Model.TotalAmount.ToString("N0") đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Details -->
+            <div class="card border-0 shadow-sm rounded-lg overflow-hidden bg-white">
+                <div class="card-header bg-dark-phela text-white py-3">
+                    <h5 class="font-weight-bold mb-0">Thông tin giao hàng</h5>
+                </div>
+                <div class="card-body p-4 text-left">
+                    <div class="row mb-3">
+                        <div class="col-sm-4 font-weight-bold text-muted">Họ tên người nhận:</div>
+                        <div class="col-sm-8 font-weight-bold text-dark-phela">@(Model.User?.FullName ?? "Khách vãng lai")</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 font-weight-bold text-muted">Email liên hệ:</div>
+                        <div class="col-sm-8">@Model.User?.Email</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 font-weight-bold text-muted">Số điện thoại:</div>
+                        <div class="col-sm-8">@(Model.User?.PhoneNumber ?? "Không có")</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 font-weight-bold text-muted">Địa chỉ nhận hàng:</div>
+                        <div class="col-sm-8 text-phela font-weight-bold">@Model.ShippingAddress</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-sm-4 font-weight-bold text-muted">Phương thức thanh toán:</div>
+                        <div class="col-sm-8 font-weight-bold">@Model.PaymentMethod</div>
+                    </div>
+                    <div class="row mb-0">
+                        <div class="col-sm-4 font-weight-bold text-muted">Thời gian đặt:</div>
+                        <div class="col-sm-8">@Model.OrderDate.ToString("dd/MM/yyyy HH:mm:ss")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls / Actions Sidebar -->
+        <div class="col-lg-4">
+            <!-- Status Controls -->
+            <div class="card border-phela shadow-sm rounded-lg bg-light-phela mb-4">
+                <div class="card-body p-4">
+                    <h5 class="font-weight-bold mb-3" style="color: var(--phela-dark-green);">Quản lý trạng thái</h5>
+                    <form asp-action="UpdateStatus" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="form-group mb-4">
+                            <label class="small text-muted font-weight-bold">Trạng thái đơn hàng</label>
+                            <select name="status" class="form-control border-phela">
+                                <option value="Pending" selected="@(Model.Status == "Pending")">Chờ xử lý (Pending)</option>
+                                <option value="Paid" selected="@(Model.Status == "Paid")">Đã thanh toán (Paid)</option>
+                                <option value="Confirmed" selected="@(Model.Status == "Confirmed")">Đã xác nhận (Confirmed)</option>
+                                <option value="Shipping" selected="@(Model.Status == "Shipping")">Đang giao hàng (Shipping)</option>
+                                <option value="Delivered" selected="@(Model.Status == "Delivered")">Đã giao hàng (Delivered)</option>
+                                <option value="Cancelled" selected="@(Model.Status == "Cancelled")">Đã hủy bỏ (Cancelled)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-phela btn-block py-2.5 font-weight-bold">Cập nhật Trạng thái</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Danger Zone (Admin Only) -->
+            @if (User.IsInRole("Admin"))
+            {
+                <div class="card border-danger shadow-sm rounded-lg bg-white">
+                    <div class="card-body p-4 text-center">
+                        <h5 class="font-weight-bold text-danger mb-3">Vùng nguy hiểm</h5>
+                        <p class="small text-muted mb-4">Xóa vĩnh viễn đơn hàng này khỏi hệ thống cơ sở dữ liệu.</p>
+                        <form asp-action="Delete" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa đơn hàng này vĩnh viễn không?');">
+                            <input type="hidden" name="id" value="@Model.Id" />
+                            <button type="submit" class="btn btn-outline-danger btn-block py-2.5 font-weight-bold">Xóa đơn hàng này</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

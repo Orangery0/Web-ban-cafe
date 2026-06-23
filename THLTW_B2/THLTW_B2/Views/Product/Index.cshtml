@@ -1,0 +1,109 @@
+@model IEnumerable<THLTW_B2.Models.Product>
+@{
+    ViewData["Title"] = "Thực Đơn - Phê La Coffee & Tea";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="font-weight-bold mb-1" style="color: var(--phela-dark-green);">Thực Đơn Đặc Sản</h2>
+            <p class="text-muted mb-0">Khám phá các nốt hương trà Ô Long và Cà phê nguyên bản của Phê La</p>
+        </div>
+        @if (User.IsInRole("Admin") && (Context.Request.Host.Port ?? 5152) == 5153)
+        {
+            <a asp-action="Add" class="btn btn-phela font-weight-bold shadow-sm">
+                <i class="fa fa-plus mr-1"></i> Thêm Sản Phẩm Mới
+            </a>
+        }
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 col-sm-6 mb-4">
+                    <div class="card card-product border-0 shadow-sm">
+                        <!-- Product Image -->
+                        <div class="position-relative">
+                            @if (!string.IsNullOrEmpty(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name" style="height: 250px; object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <div class="card-img-top d-flex align-items-center justify-content-center bg-light text-muted" style="height: 250px;">
+                                    <span style="font-size: 3rem;">☕</span>
+                                </div>
+                            }
+                            
+                            <!-- Category Badge -->
+                            @if (product.Category != null)
+                            {
+                                <span class="badge badge-dark position-absolute py-2 px-3 rounded-pill" style="top: 15px; left: 15px; background-color: rgba(30, 53, 47, 0.85); font-weight: 500;">
+                                    @product.Category.Name
+                                </span>
+                            }
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body card-product-body text-left">
+                            <h5 class="card-product-title font-weight-bold mb-1">@product.Name</h5>
+                            <p class="card-text text-muted small mb-3" style="height: 40px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                                @product.Description
+                            </p>
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="card-product-price">@product.Price.ToString("N0") đ</span>
+                            </div>
+
+                            <hr class="border-phela my-3" />
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a asp-action="Display" asp-route-id="@product.Id" class="btn btn-phela-outline btn-sm font-weight-bold flex-grow-1 mr-2 text-center">Chi tiết</a>
+                                
+                                 @{
+                                     int currentPort = Context.Request.Host.Port ?? 5152;
+                                 }
+                                 @if (currentPort == 5152)
+                                 {
+                                     @if (User.Identity.IsAuthenticated)
+                                     {
+                                         <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@product.Id" class="btn btn-phela btn-sm font-weight-bold flex-grow-1 text-center">
+                                             <i class="fa fa-shopping-cart"></i> Thêm vào giỏ hàng
+                                         </a>
+                                     }
+                                     else
+                                     {
+                                         <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-phela btn-sm font-weight-bold flex-grow-1 text-center" title="Đăng nhập để đặt hàng">
+                                             <i class="fa fa-shopping-cart"></i> Thêm vào giỏ hàng
+                                         </a>
+                                     }
+                                 }
+                            </div>
+
+                            @if (User.IsInRole("Admin") && currentPort == 5153)
+                            {
+                                <div class="d-flex justify-content-end mt-3 border-top pt-2">
+                                    <a asp-action="Update" asp-route-id="@product.Id" class="btn btn-sm btn-outline-primary mr-2">
+                                        <i class="fa fa-edit"></i> Sửa
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@product.Id" class="btn btn-sm btn-outline-danger">
+                                        <i class="fa fa-trash"></i> Xóa
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5 bg-white rounded shadow-sm border-phela">
+            <h4 class="text-muted mb-0">Không có sản phẩm nào khả dụng.</h4>
+        </div>
+    }
+</div>

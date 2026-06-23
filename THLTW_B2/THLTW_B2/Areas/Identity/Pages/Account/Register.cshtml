@@ -1,0 +1,116 @@
+@page
+@model RegisterModel
+@{
+    var currentPort = HttpContext.Request.Host.Port ?? 80;
+    string title = "Đăng Ký";
+    if (currentPort == 5155)
+    {
+        title = "Đăng Ký Thành Viên";
+    }
+    else if (currentPort == 5156)
+    {
+        title = "Đăng Ký Nhân Viên";
+    }
+    ViewData["Title"] = title;
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 rounded-lg bg-light-phela">
+                <div class="card-header bg-dark-phela text-white text-center py-4 rounded-top">
+                    <h2 class="font-weight-bold mb-0">@ViewData["Title"]</h2>
+                    @if (currentPort == 5156)
+                    {
+                        <p class="mb-0 text-light opacity-75">Hệ thống nhân viên Phê La Coffee</p>
+                    }
+                    else
+                    {
+                        <p class="mb-0 text-light opacity-75">Tham gia cộng đồng Phê La Coffee</p>
+                    }
+                </div>
+                <div class="card-body p-5">
+                    <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <label asp-for="Input.Email" class="form-label text-muted">Email</label>
+                            <input asp-for="Input.Email" class="form-control border-phela" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <label asp-for="Input.FullName" class="form-label text-muted">Họ và Tên</label>
+                            <input asp-for="Input.FullName" class="form-control border-phela" aria-required="true" placeholder="Nguyễn Văn A" />
+                            <span asp-validation-for="Input.FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            @if (currentPort != 5155 && currentPort != 5156)
+                            {
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <label asp-for="Input.Age" class="form-label text-muted">Tuổi</label>
+                                        <input asp-for="Input.Age" class="form-control border-phela" placeholder="Tuổi" />
+                                        <span asp-validation-for="Input.Age" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <label asp-for="Input.Role" class="form-label text-muted">Vai trò</label>
+                                        <select asp-for="Input.Role" class="form-control border-phela" aria-required="true">
+                                            <option disabled selected value="">Chọn vai trò</option>
+                                            <option value="Member">Thành viên (Member)</option>
+                                            <option value="Admin">Quản trị viên (Admin)</option>
+                                            <option value="Staff">Nhân viên (Staff)</option>
+                                        </select>
+                                        <span asp-validation-for="Input.Role" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="col-md-12">
+                                    <div class="form-floating mb-3">
+                                        <label asp-for="Input.Age" class="form-label text-muted">Tuổi</label>
+                                        <input asp-for="Input.Age" class="form-control border-phela" placeholder="Tuổi" />
+                                        <span asp-validation-for="Input.Age" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <input type="hidden" asp-for="Input.Role" />
+                            }
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <label asp-for="Input.Address" class="form-label text-muted">Địa chỉ</label>
+                            <input asp-for="Input.Address" class="form-control border-phela" placeholder="Địa chỉ giao hàng mặc định" />
+                            <span asp-validation-for="Input.Address" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <label asp-for="Input.Password" class="form-label text-muted">Mật khẩu</label>
+                            <input asp-for="Input.Password" class="form-control border-phela" autocomplete="new-password" aria-required="true" placeholder="Mật khẩu" />
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-4">
+                            <label asp-for="Input.ConfirmPassword" class="form-label text-muted">Xác nhận mật khẩu</label>
+                            <input asp-for="Input.ConfirmPassword" class="form-control border-phela" autocomplete="new-password" aria-required="true" placeholder="Xác nhận mật khẩu" />
+                            <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                        </div>
+
+                        <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-phela font-weight-bold">Đăng Ký</button>
+                    </form>
+                    
+                    <div class="text-center mt-4">
+                        <p class="mb-0 text-muted">Đã có tài khoản? <a asp-page="./Login" class="text-phela font-weight-bold">Đăng nhập ngay</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

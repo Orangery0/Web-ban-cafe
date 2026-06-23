@@ -1,0 +1,85 @@
+@model List<THLTW_B2.Controllers.UserWithRolesViewModel>
+@{
+    ViewData["Title"] = "Quản lý Tài khoản - Phê La Coffee & Tea";
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="font-weight-bold mb-0" style="color: var(--phela-dark-green);">Quản Lý Tài Khoản Người Dùng</h2>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead class="bg-dark-phela text-white">
+                    <tr>
+                        <th scope="col" class="py-3 pl-4">Họ và Tên</th>
+                        <th scope="col" class="py-3">Email</th>
+                        <th scope="col" class="py-3">Tuổi</th>
+                        <th scope="col" class="py-3">Địa chỉ</th>
+                        <th scope="col" class="py-3">Vai trò</th>
+                        <th scope="col" class="py-3 pr-4 text-right">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white">
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="py-4 pl-4 font-weight-bold text-dark-phela">
+                                @(string.IsNullOrEmpty(item.User.FullName) ? "Chưa thiết lập" : item.User.FullName)
+                            </td>
+                            <td class="py-4 text-muted">@item.User.Email</td>
+                            <td class="py-4">@(string.IsNullOrEmpty(item.User.Age) ? "-" : item.User.Age)</td>
+                            <td class="py-4 text-muted" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                @(string.IsNullOrEmpty(item.User.Address) ? "-" : item.User.Address)
+                            </td>
+                            <td class="py-4">
+                                @foreach (var role in item.Roles)
+                                {
+                                    if (role == "Admin")
+                                    {
+                                        <span class="badge badge-phela-admin">Quản trị viên</span>
+                                    }
+                                    else if (role == "Member")
+                                    {
+                                        <span class="badge badge-phela-member">Thành viên</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary">@role</span>
+                                    }
+                                }
+                            </td>
+                            <td class="py-4 pr-4 text-right">
+                                @if (item.User.Id != User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+                                {
+                                    <form asp-action="Delete" asp-route-id="@item.User.Id" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa tài khoản này không? Hành động này không thể hoàn tác.');" class="d-inline">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm px-3 rounded-pill font-weight-bold">Xóa tài khoản</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted font-italic small">Tài khoản của bạn</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

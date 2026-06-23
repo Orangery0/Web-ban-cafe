@@ -1,0 +1,93 @@
+@model THLTW_B2.Models.Product
+@{
+    ViewData["Title"] = Model.Name + " - Phê La Coffee & Tea";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5 py-4">
+    <!-- Back to Menu button -->
+    <a asp-action="Index" class="btn btn-phela-outline btn-sm font-weight-bold mb-4">
+        &larr; Quay lại thực đơn
+    </a>
+
+    <div class="card border-0 shadow-sm rounded-lg overflow-hidden bg-white p-4 p-md-5">
+        <div class="row align-items-center">
+            <!-- Left: Product Image -->
+            <div class="col-md-5 mb-4 mb-md-0 text-center">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" class="img-fluid rounded-lg shadow-sm border-phela" alt="@Model.Name" style="max-height: 400px; object-fit: cover; width: 100%;" />
+                }
+                else
+                {
+                    <div class="rounded-lg shadow-sm bg-light d-flex align-items-center justify-content-center border-phela" style="height: 350px; font-size: 5rem;">
+                        ☕
+                    </div>
+                }
+            </div>
+
+            <!-- Right: Product Details -->
+            <div class="col-md-7 pl-md-5">
+                <!-- Category Badge -->
+                @if (Model.Category != null)
+                {
+                    <span class="badge badge-phela-member py-2 px-3 rounded-pill mb-3" style="font-size: 0.85rem; font-weight: 500;">
+                        @Model.Category.Name
+                    </span>
+                }
+
+                <!-- Product Name -->
+                <h1 class="display-5 font-weight-bold mb-2" style="color: var(--phela-dark-green);">@Model.Name</h1>
+
+                <!-- Price -->
+                <h3 class="font-weight-bold text-phela mb-4" style="font-size: 1.8rem;">
+                    @Model.Price.ToString("N0") đ
+                </h3>
+
+                <hr class="border-phela mb-4" />
+
+                <!-- Description -->
+                <h6 class="font-weight-bold text-muted uppercase small mb-2" style="letter-spacing: 1px;">Mô tả sản phẩm</h6>
+                <p class="text-secondary mb-4" style="line-height: 1.7; font-size: 1.05rem;">
+                    @Model.Description
+                </p>
+
+                <hr class="border-phela mb-4" />
+
+                <!-- Purchase Action -->
+                @if (User.IsInRole("Member"))
+                {
+                    <form asp-controller="Cart" asp-action="AddToCart" method="get" class="d-flex align-items-center">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        
+                        <div class="form-group mb-0 mr-3" style="width: 100px;">
+                            <label class="sr-only">Số lượng</label>
+                            <input type="number" name="quantity" value="1" min="1" max="100" class="form-control border-phela text-center py-4 font-weight-bold" />
+                        </div>
+
+                        <button type="submit" class="btn btn-phela py-3 px-5 font-weight-bold flex-grow-1">
+                            <i class="fa fa-shopping-cart mr-2"></i> Thêm vào giỏ hàng
+                        </button>
+                    </form>
+                }
+                else if (!User.Identity.IsAuthenticated)
+                {
+                    <div class="alert alert-light border-phela py-3 px-4 d-flex justify-content-between align-items-center rounded-lg bg-light-phela">
+                        <span class="text-muted small font-weight-bold">Vui lòng đăng nhập tài khoản thành viên để đặt mua sản phẩm.</span>
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-phela btn-sm font-weight-bold px-4 py-2">Đăng Nhập</a>
+                    </div>
+                }
+                else if (User.IsInRole("Admin"))
+                {
+                    <div class="bg-light-phela border-phela p-3 rounded d-flex justify-content-between align-items-center">
+                        <span class="text-muted font-italic small">Chế độ quản trị viên</span>
+                        <div>
+                            <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-phela btn-sm font-weight-bold mr-2">Cập nhật sản phẩm</a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-phela-outline btn-sm font-weight-bold">Xóa</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

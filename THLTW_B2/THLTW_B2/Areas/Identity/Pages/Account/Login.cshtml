@@ -1,0 +1,65 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0 rounded-lg bg-light-phela">
+                <div class="card-header bg-dark-phela text-white text-center py-4 rounded-top">
+                    <h2 class="font-weight-bold mb-0">Đăng Nhập</h2>
+                    <p class="mb-0 text-light opacity-75">Chào mừng bạn quay lại với Phê La</p>
+                </div>
+                <div class="card-body p-5">
+                    <form id="account" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+                        <div class="form-floating mb-3">
+                            <label asp-for="Input.Email" class="form-label text-muted">Email</label>
+                            <input asp-for="Input.Email" class="form-control border-phela" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-floating mb-3">
+                            <label asp-for="Input.Password" class="form-label text-muted">Mật khẩu</label>
+                            <input asp-for="Input.Password" class="form-control border-phela" autocomplete="current-password" aria-required="true" placeholder="password" />
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="checkbox mb-4 d-flex justify-content-between">
+                            <label asp-for="Input.RememberMe" class="form-label text-muted mb-0">
+                                <input class="form-check-input" asp-for="Input.RememberMe" />
+                                Ghi nhớ đăng nhập
+                            </label>
+                        </div>
+
+                        <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-phela font-weight-bold">Đăng Nhập</button>
+                    </form>
+
+@{
+    var currentPort = HttpContext.Request.Host.Port ?? 80;
+    var hostName = HttpContext.Request.Host.Host;
+    string registerUrl = "http://localhost:5155/Identity/Account/Register";
+    if (hostName.Contains("cafevietnam"))
+    {
+        registerUrl = "http://dangkythanhvien.cafevietnam:5155/Identity/Account/Register";
+    }
+}
+
+                    @if (currentPort == 5152 || currentPort == 5155)
+                    {
+                        <div class="text-center mt-4">
+                            <p class="mb-0 text-muted">Chưa có tài khoản? <a href="@registerUrl" class="text-phela font-weight-bold">Đăng ký thành viên</a></p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

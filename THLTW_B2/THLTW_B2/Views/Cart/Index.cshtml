@@ -1,0 +1,145 @@
+@model List<THLTW_B2.Models.CartItem>
+@{
+    ViewData["Title"] = "Giỏ Hàng - Phê La Coffee & Tea";
+}
+
+<div class="container my-5">
+    <h2 class="font-weight-bold text-center mb-5" style="color: var(--phela-dark-green);">Giỏ Hàng Của Bạn</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger" role="alert">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="text-center py-5 bg-white rounded shadow-sm border-phela">
+            <h4 class="text-muted mb-4">Giỏ hàng của bạn đang trống.</h4>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-phela px-4 py-2 font-weight-bold">Quay lại thực đơn</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-lg-8 mb-4">
+                <div class="card border-0 shadow-sm rounded-lg overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table cart-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="py-3 pl-4">Sản phẩm</th>
+                                    <th scope="col" class="py-3">Đơn giá</th>
+                                    <th scope="col" class="py-3">Số lượng</th>
+                                    <th scope="col" class="py-3">Tổng cộng</th>
+                                    <th scope="col" class="py-3 pr-4"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="py-4 pl-4">
+                                            <div class="d-flex align-items-center">
+                                                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                                {
+                                                    <img src="@item.ImageUrl" class="rounded mr-3" style="width: 60px; height: 60px; object-fit: cover;" alt="@item.ProductName" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="rounded mr-3 bg-light d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; color: #999;">
+                                                        ☕
+                                                    </div>
+                                                }
+                                                <div>
+                                                    <h5 class="font-weight-bold mb-0 text-dark-phela">@item.ProductName</h5>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-4">
+                                            <span class="font-weight-bold text-muted">@item.Price.ToString("N0") đ</span>
+                                        </td>
+                                        <td class="py-4">
+                                            <div class="d-flex align-items-center">
+                                                <a asp-action="UpdateQuantity" asp-route-id="@item.ProductId" asp-route-quantity="@(item.Quantity - 1)" 
+                                                   class="btn btn-sm d-flex align-items-center justify-content-center mr-2" 
+                                                   style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--phela-clay); color: var(--phela-clay); background: transparent; font-weight: bold; padding: 0; font-size: 1rem; line-height: 1; transition: all 0.2s;"
+                                                   onmouseover="this.style.backgroundColor='var(--phela-clay)'; this.style.color='var(--phela-white)';"
+                                                   onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--phela-clay)';">
+                                                   -
+                                                </a>
+                                                <span class="font-weight-bold" style="font-size: 1.1rem; min-width: 24px; text-align: center;">@item.Quantity</span>
+                                                <a asp-action="UpdateQuantity" asp-route-id="@item.ProductId" asp-route-quantity="@(item.Quantity + 1)" 
+                                                   class="btn btn-sm d-flex align-items-center justify-content-center ml-2" 
+                                                   style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--phela-clay); color: var(--phela-clay); background: transparent; font-weight: bold; padding: 0; font-size: 1rem; line-height: 1; transition: all 0.2s;"
+                                                   onmouseover="this.style.backgroundColor='var(--phela-clay)'; this.style.color='var(--phela-white)';"
+                                                   onmouseout="this.style.backgroundColor='transparent'; this.style.color='var(--phela-clay)';">
+                                                   +
+                                                </a>
+                                            </div>
+                                        </td>
+                                        <td class="py-4">
+                                            <span class="font-weight-bold text-phela">@((item.Price * item.Quantity).ToString("N0")) đ</span>
+                                        </td>
+                                        <td class="py-4 pr-4 text-right">
+                                            <a asp-action="RemoveFromCart" asp-route-id="@item.ProductId" class="btn btn-outline-danger btn-sm rounded-circle" title="Xóa khỏi giỏ">
+                                                &times;
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card-footer bg-white border-0 py-3 text-right">
+                        <a asp-action="ClearCart" class="btn btn-phela-outline btn-sm font-weight-bold">Xóa tất cả</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Info -->
+            <div class="col-lg-4">
+                <div class="card bg-light-phela border-phela shadow-sm rounded-lg">
+                    <div class="card-body p-4">
+                        <h4 class="font-weight-bold mb-4" style="color: var(--phela-dark-green);">Tóm tắt đơn hàng</h4>
+                        <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
+                            <span class="text-muted">Tạm tính</span>
+                            <span class="font-weight-bold">@Model.Sum(i => i.Price * i.Quantity).ToString("N0") đ</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4 pb-2">
+                            <span class="font-weight-bold" style="font-size: 1.15rem;">Tổng cộng</span>
+                            <span class="font-weight-bold text-phela" style="font-size: 1.25rem;">@Model.Sum(i => i.Price * i.Quantity).ToString("N0") đ</span>
+                        </div>
+
+                        <hr class="border-phela mb-4" />
+
+                        <form asp-action="Checkout" method="post">
+                            <h5 class="font-weight-bold mb-3" style="color: var(--phela-dark-green);">Thông tin giao hàng</h5>
+                            
+                            <div class="form-group mb-3">
+                                <label for="shippingAddress" class="small text-muted font-weight-bold">Địa chỉ giao hàng</label>
+                                <textarea id="shippingAddress" name="shippingAddress" class="form-control border-phela" rows="3" required placeholder="Nhập địa chỉ nhận hàng của bạn...">@ViewBag.DefaultAddress</textarea>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label class="small text-muted font-weight-bold d-block">Phương thức thanh toán</label>
+                                <div class="custom-control custom-radio custom-control-inline mb-2">
+                                    <input type="radio" id="payCash" name="paymentMethod" value="Tiền mặt" class="custom-control-input" checked />
+                                    <label class="custom-control-label" for="payCash">Tiền mặt khi nhận hàng (COD)</label>
+                                </div>
+                                <div class="custom-control custom-radio custom-control-inline">
+                                    <input type="radio" id="payOnline" name="paymentMethod" value="Thanh toán trực tuyến" class="custom-control-input" />
+                                    <label class="custom-control-label" for="payOnline">Thanh toán trực tuyến (Chuyển khoản)</label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-phela btn-block py-3 font-weight-bold text-uppercase">Đặt hàng ngay</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,118 @@
+@{
+    ViewData["Title"] = "Trang Chủ - Phê La Coffee & Tea";
+}
+
+<!-- Hero Section -->
+<div class="position-relative overflow-hidden p-3 p-md-5 text-center bg-dark text-white" style="background: linear-gradient(rgba(30, 53, 47, 0.85), rgba(30, 53, 47, 0.95)), url('https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&q=80&w=1920') no-repeat center center; background-size: cover; border-radius: 0 0 30px 30px; margin-top: 24px;">
+    <div class="col-md-8 p-lg-5 mx-auto my-5">
+        <h1 class="display-3 font-weight-bold mb-4" style="color: var(--phela-gold); font-family: 'Playfair Display', serif; letter-spacing: 1px;">PHÊ LA</h1>
+        <h2 class="font-italic mb-4" style="font-family: 'Playfair Display', serif; font-size: 2rem;">"Nốt Hương Đặc Sản"</h2>
+        <p class="lead font-weight-normal mb-5 text-light opacity-90" style="max-width: 600px; margin: 0 auto; font-size: 1.15rem; line-height: 1.6;">
+            Phê La tự hào mang đến dòng Trà Ô Long đặc sản thượng hạng từ Bảo Lộc. Sự kết hợp tinh tế giữa quy trình thủ công tỉ mỉ và không gian cắm trại phóng khoáng, mộc mạc sẽ đánh thức mọi giác quan của bạn.
+        </p>
+        <a class="btn btn-phela btn-lg px-5 py-3 rounded-pill font-weight-bold" asp-controller="Product" asp-action="Index">Xem Thực Đơn Ngay</a>
+    </div>
+</div>
+
+<!-- Introduction Section -->
+<div class="container my-5 py-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&q=80&w=800" class="img-fluid rounded-lg shadow-lg border-phela" alt="Trà Ô Long Đặc Sản" style="border: 6px solid #FAF7F2;" />
+        </div>
+        <div class="col-md-6 pl-md-5">
+            <span class="text-phela font-weight-bold text-uppercase" style="letter-spacing: 2px; font-size: 0.9rem;">Thương Hiệu Trà Đặc Sản</span>
+            <h2 class="display-5 font-weight-bold mt-2 mb-4" style="color: var(--phela-dark-green);">Đặc Sản Trà Ô Long Đậm Vị</h2>
+            <p class="text-muted" style="line-height: 1.7; font-size: 1.05rem;">
+                Chúng tôi không chỉ bán trà và cà phê. Chúng tôi kể câu chuyện về vùng đất Bảo Lộc quanh năm sương mờ bao phủ, nơi sản sinh ra những búp trà Ô Long đượm hương, ngọt hậu. Từng ly nước tại Phê La là một hành trình nguyên bản của nông sản Việt.
+            </p>
+            <div class="row mt-4">
+                <div class="col-6 mb-3">
+                    <h5 class="font-weight-bold text-phela"><i class="fas fa-check-circle mr-2"></i> Ô Long Nguyên Bản</h5>
+                    <p class="small text-muted">Trồng tự nhiên, thu hái thủ công tỉ mỉ.</p>
+                </div>
+                <div class="col-6 mb-3">
+                    <h5 class="font-weight-bold text-phela"><i class="fas fa-check-circle mr-2"></i> Cảm Hứng Cắm Trại</h5>
+                    <p class="small text-muted">Không gian mộc mạc, gần gũi thiên nhiên.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Camping Style Banner -->
+<div class="py-5" style="background-color: var(--phela-dark-green); color: white;">
+    <div class="container text-center py-4">
+        <h2 class="display-4 font-weight-bold mb-3" style="color: var(--phela-gold);">Phong Cách Cắm Trại Độc Bản</h2>
+        <p class="lead mx-auto mb-4" style="max-width: 700px; opacity: 0.9;">
+            Tạm gác lại những ồn ào của phố thị, ngồi trên những chiếc ghế dù xếp mộc mạc, nhâm nhi một ngụm trà đậm vị. Không gian Phê La được thiết kế để kết nối tâm hồn bạn với thiên nhiên khoáng đạt.
+        </p>
+        <div class="row mt-5 justify-content-center">
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="p-3 bg-white bg-opacity-10 rounded">
+                    <h3 class="font-weight-bold text-phela mb-2">100%</h3>
+                    <p class="small mb-0 text-white opacity-75">Nông sản Việt</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="p-3 bg-white bg-opacity-10 rounded">
+                    <h3 class="font-weight-bold text-phela mb-2">24/7</h3>
+                    <p class="small mb-0 text-white opacity-75">Không gian chill lý tưởng</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6 mb-4">
+                <div class="p-3 bg-white bg-opacity-10 rounded">
+                    <h3 class="font-weight-bold text-phela mb-2">Đậm Vị</h3>
+                    <p class="small mb-0 text-white opacity-75">Gu trà tinh tế đặc trưng</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Menu Highlights Section -->
+<div class="container my-5 py-5 text-center">
+    <span class="text-phela font-weight-bold text-uppercase" style="letter-spacing: 2px;">Sản Phẩm Nổi Bật</span>
+    <h2 class="display-5 font-weight-bold mt-2 mb-5" style="color: var(--phela-dark-green);">Gợi Ý Cho Hôm Nay</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card card-product border-0 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=600" class="card-img-top" alt="Ô Long Sữa Phê La" />
+                <div class="card-body card-product-body text-left">
+                    <h5 class="card-product-title font-weight-bold">Ô Long Sữa Phê La</h5>
+                    <p class="card-text text-muted small">Vị Ô Long đặc sản đậm đà quyện với sữa béo ngậy tạo nên hương vị đặc trưng quyến rũ.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="card-product-price">55.000 đ</span>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-phela btn-sm">Xem menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card card-product border-0 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&q=80&w=600" class="card-img-top" alt="Ô Long Đậm Vị" />
+                <div class="card-body card-product-body text-left">
+                    <h5 class="card-product-title font-weight-bold">Ô Long Nhài Đậm Vị</h5>
+                    <p class="card-text text-muted small">Sự hòa quyện tuyệt vời của những búp trà Ô Long hảo hạng tuyển chọn kỹ lưỡng cùng hương nhài thơm dịu.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="card-product-price">60.000 đ</span>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-phela btn-sm">Xem menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card card-product border-0 shadow-sm">
+                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=600" class="card-img-top" alt="Cà Phê Trứng Phê La" />
+                <div class="card-body card-product-body text-left">
+                    <h5 class="card-product-title font-weight-bold">Cà Phê Trứng Cát</h5>
+                    <p class="card-text text-muted small">Cà phê Robusta thơm nồng kết hợp lớp kem trứng béo mịn đánh bông bông ngọt dịu ấm nồng.</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="card-product-price">65.000 đ</span>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-phela btn-sm">Xem menu</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
